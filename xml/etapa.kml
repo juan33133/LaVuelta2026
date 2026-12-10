@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Etapa 3 - GRUISSAN - AUDE &gt; FONT ROMEU</name>
+<Style id="rojo">
+<IconStyle><color>ff0000ff</color></IconStyle>
+<LineStyle><color>ff0000ff</color><width>4</width></LineStyle>
+</Style>
+<Style id="verde">
+<IconStyle><color>ff00ff00</color></IconStyle>
+<LineStyle><color>ff00ff00</color><width>4</width></LineStyle>
+</Style>
+<Style id="azul">
+<IconStyle><color>ffff0000</color></IconStyle>
+<LineStyle><color>ffff0000</color><width>4</width></LineStyle>
+</Style>
+<Style id="amarillo">
+<IconStyle><color>ff00ffff</color></IconStyle>
+<LineStyle><color>ff00ffff</color><width>4</width></LineStyle>
+</Style>
+<Placemark>
+<name>Etapa 3 - GRUISSAN - AUDE &gt; FONT ROMEU</name>
+<styleUrl>#rojo</styleUrl>
+<LineString>
+<tessellate>1</tessellate>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>
+3.105,43.116,25.894936
+3.061838,43.126390,30.885608
+2.953067,43.118916,36.930571
+2.978550,43.028748,18.121466
+2.996992,42.893965,1.186141
+2.871318,42.768328,25.629902
+2.871309,42.768296,25.629902
+2.769311,42.695929,70.515654
+2.621642,42.670744,150.140938
+2.526500,42.647200,240.135262
+2.431456,42.623772,330.785923
+2.381200,42.595100,430.250000
+2.368047,42.586464,456.328402
+2.367763,42.586440,458.156995
+2.177319,42.511485,1063.197097
+2.160100,42.509200,1210.500000
+2.144185,42.506690,1399.904940
+2.123632,42.507330,1556.235093
+2.031521,42.496937,1581.631332
+2.035413,42.520389,1917.604802
+</coordinates>
+</LineString>
+</Placemark>
+<Placemark>
+<name>GRUISSAN</name>
+<styleUrl>#rojo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>3.105,43.116,12</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>FONT ROMEU</name>
+<styleUrl>#rojo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.035413,42.52,1946</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>FONT ROMEU PM 2ª (2ª categoría)</name>
+<styleUrl>#verde</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.035413,42.52,1946</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>COL DE MONT-LOUIS (1ª categoría)</name>
+<styleUrl>#verde</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.1226,42.50719,1569</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>VILLAFRANCA DE CONFLENT (sprint intermedio)</name>
+<styleUrl>#azul</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.368,42.587,436</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>SALIDA LANZADA POR DIRECCIÓN D 32 DIRECCIÓN NARBONE</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>3.105,43.116,25.894936</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 1.2</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>3.061838,43.126390,30.885608</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 27</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.953067,43.118916,36.930571</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 39</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.978550,43.028748,18.121466</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 55</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.996992,42.893965,1.186141</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 75</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.871318,42.768328,25.629902</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 76</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.871309,42.768296,25.629902</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 89</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.769311,42.695929,70.515654</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 104</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.621642,42.670744,150.140938</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 113</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.526500,42.647200,240.135262</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 122</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.431456,42.623772,330.785923</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 128</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.381200,42.595100,430.250000</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 129</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.368047,42.586464,456.328402</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 130</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.367763,42.586440,458.156995</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 149</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.177319,42.511485,1063.197097</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 152</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.160100,42.509200,1210.500000</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 154</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.144185,42.506690,1399.904940</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 158</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.123632,42.507330,1556.235093</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 168</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.031521,42.496937,1581.631332</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>Km 174</name>
+<styleUrl>#amarillo</styleUrl>
+<Point>
+<altitudeMode>clampToGround</altitudeMode>
+<coordinates>2.035413,42.520389,1917.604802</coordinates>
+</Point>
+</Placemark>
+</Document>
+</kml>

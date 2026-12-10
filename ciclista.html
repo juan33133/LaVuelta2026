@@ -1,0 +1,168 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ciclista</title>
+
+    <meta name="author" content="Juan Carballal Fernández" />
+    <meta name="description" content="Documento ciclista.html del proyecto LaVuelta2026" />
+   
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <!--Scripts del menú y del buscador-->
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html" title="Página de inicio de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio de LaVuelta">Inicio</a>
+            <a href="ciclista.html" title="Información sobre los ciclistas" aria-current="page">Ciclista</a>
+            <a href="equipo.html" title="Información sobre los equipos">Equipo</a>
+            <a href="etapa.html" title="Información sobre las etapas">Etapa</a>
+            <a href="meteorologia.html" title="Información meteorológica de las etapas">Meteorología</a>
+            <a href="clasificaciones.php" title="Clasificaciones de la competición">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos relacionados con LaVuelta">Juegos</a>
+            <a href="ayuda.html" title="Ayuda sobre el sitio web">Ayuda</a>
+        </nav>
+    </header>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" width="16" height="16" alt="icono lupa" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona de administración de LaVuelta2026"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li aria-current="page">Ciclista</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Arthur Kluckers</h2>
+        <section>
+            <h3>Datos personales</h3>
+            <ul>
+                <li>Arthur Kluckers</li>
+                <li>15/03/2000</li>
+                <li>Luxemburgo</li>
+                <li>TUDOR PRO CYCLING TEAM</li>
+                <li>Dorsal 173</li>
+            </ul>
+            <picture>
+                <source srcset="multimedia/Arthur-movil.png"
+                        media="(max-width: 768px)"
+                        type="image/png"
+                        width="300"
+                        height="400" />
+                <source srcset="multimedia/Arthur-tablet.png"
+                        media="(max-width: 1024px)"
+                        type="image/png"
+                        width="600"
+                        height="800" />
+                <img src="multimedia/Arthur-escritorio.png"
+                     width="300"
+                     height="455"
+                     alt="Arthur Kluckers con el maillot del equipo TUDOR PRO CYCLING TEAM" />
+            </picture>
+        </section>
+        <section>
+            <h3>Datos equipos</h3>
+            <ol>
+                <li>2028 Tudor Pro Cycling Team (PRT)</li>
+                <li>2027 Tudor Pro Cycling Team (PRT)</li>
+                <li>2026 Tudor Pro Cycling Team (PRT)</li>
+                <li>2025 Tudor Pro Cycling Team (PRT)</li>
+                <li>2024 Tudor Pro Cycling Team (PRT)</li>
+                <li>2023 Tudor Pro Cycling Team (PRT)</li>
+                <li>2022 Leopard Pro Cycling (CT)</li>
+                <li>2022 UAE Team Emirates (WT)</li>
+                <li>2021 Leopard Pro Cycling (CT)</li>
+                <li>2020 Leopard Pro Cycling (CT)</li>
+                <li>2019 Leopard Pro Cycling (CT)</li>
+            </ol>
+        </section>
+        <section>
+            <h3>Temporada 2025</h3>
+            <table>
+                <caption>Resultados destacados de Arthur Kluckers en 2025</caption>
+                <thead>
+                    <tr>
+                        <th id="datos" scope="col">Datos</th>
+                        <th id="resultados" scope="col">Resultados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th id="pruebas" scope="row" headers="datos">Pruebas destacadas</th>
+                        <td headers="resultados pruebas">7</td>
+                    </tr>
+                    <tr>
+                        <th id="victorias" scope="row" headers="datos">Victorias</th>
+                        <td headers="resultados victorias">1</td>
+                    </tr>
+                    <tr>
+                        <th id="podios" scope="row" headers="datos">Podios</th>
+                        <td headers="resultados podios">2</td>
+                    </tr>
+                    <tr>
+                        <th id="top10" scope="row" headers="datos">Top 10</th>
+                        <td headers="resultados top10">3</td>
+                    </tr>
+                    <tr>
+                        <th id="top20" scope="row" headers="datos">Top 20</th>
+                        <td headers="resultados top20">6</td>
+                    </tr>
+                    <tr>
+                        <th id="titulos" scope="row" headers="datos">Títulos nacionales</th>
+                        <td headers="resultados titulos">1</td>
+                    </tr>
+                    <tr>
+                        <th id="contrarrelojes" scope="row" headers="datos">Contrarrelojes</th>
+                        <td headers="resultados contrarrelojes">6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h3>Multimedia</h3>
+            <p>
+                Equipo 
+                <a href="https://www.lavuelta.es/es/equipo/TUD/tudor-pro-cycling-team"
+                   target="_blank"
+                   rel="noopener noreferrer">TUDOR PRO CYCLING TEAM</a>
+                en la Vuelta Ciclista a España 2026
+            </p>
+            <video controls preload="metadata" poster="multimedia/poster.png">
+                <source src="multimedia/presentacionTudor.mp4" type="video/mp4" />
+                <source src="multimedia/presentacionTudor.webm" type="video/webm" />
+                Tu navegador no puede reproducir este vídeo.
+            </video>
+
+
+            <!-- El Tudor Pro Cycling Team es uno de los proyectos más recientes y ambiciosos del pelotón internacional. Fundado en 2022, el equipo suizo nació bajo el impulso del exciclista Fabian Cancellara, quien ejerce como mánager y principal figura del proyecto. Desde sus inicios, Tudor ha apostado por una mezcla de jóvenes talentos y corredores experimentados, con el objetivo de consolidarse rápidamente en la élite del ciclismo mundial. -->
+            <audio controls preload="metadata">
+                <source src="multimedia/podcast.aac" type="audio/aac" />
+                Tu navegador no puede reproducir este audio.
+            </audio>
+        </section>
+    </main>
+    <footer>
+        <p>Juan Carballal Fernández</p>
+        <address>
+            <a href="mailto:UO290306@uniovi.es">UO290306@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+</html>

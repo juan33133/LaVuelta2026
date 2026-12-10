@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<etapa xmlns="http://www.uniovi.es"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+    <nombre>Etapa 3 - GRUISSAN - AUDE &gt; FONT ROMEU</nombre>
+    <numero>3</numero>
+    <distancia unidad="kilometros">174</distancia>
+    <fechaEtapa>2026-08-24</fechaEtapa>
+    <!-- La etapa 3 fue cancelada: el tiempo del ganador, la velocidad media y las clasificaciones
+         corresponden a la etapa anterior (etapa 2) -->
+    <tiempoGanador>PT4H47M47S</tiempoGanador>
+    <velocidadMedia unidad="kilometros_hora">42</velocidadMedia>
+    <desnivel unidad="metros">2660</desnivel>
+    <ciudadesInicio>GRUISSAN</ciudadesInicio>
+    <ciudadFin>FONT ROMEU</ciudadFin>
+    <tipoEtapa>media montaña</tipoEtapa>
+
+    <referencias>
+        <referencia>https://www.gruissan-mediterranee.com/es/descubrir/lugares-imprescindibles-en-gruissan/el-pueblo-de-gruissan/</referencia>
+        <referencia>https://font-romeu.fr/es/</referencia>
+        <referencia>https://es.wikipedia.org/wiki/Font-Romeu-Odeillo-Via</referencia>
+    </referencias>
+
+    <galeriaFotografias>
+        <foto>multimedia/salida-gruissan.webp</foto>
+        <foto>multimedia/font-romeu.webp</foto>
+    </galeriaFotografias>
+
+    <galeriaVideos>
+        <video>multimedia/etapa3-resumen.webm</video>
+    </galeriaVideos>
+
+    <galeriaSonidos>
+        <podcast>multimedia/podcast.aac</podcast>
+    </galeriaSonidos>
+
+    <lugarSalida>
+        <nombre>GRUISSAN</nombre>
+        <coordenadas>
+            <longitud unidad="grados_decimales">3.105</longitud>
+            <latitud unidad="grados_decimales">43.116</latitud>
+            <altitud unidad="metros">12</altitud>
+        </coordenadas>
+    </lugarSalida>
+    
+    <lugarMeta>
+        <nombre>FONT ROMEU</nombre>
+        <coordenadas>
+            <longitud unidad="grados_decimales">2.035413</longitud>
+            <latitud unidad="grados_decimales">42.52</latitud>
+            <altitud unidad="metros">1946</altitud>
+        </coordenadas>
+    </lugarMeta>
+
+    <recorridoEtapa>
+        <hitos>
+            <puertoMontaña categoria="2ª categoría">
+                <nombre>FONT ROMEU PM 2ª</nombre>
+                <longitud unidad="grados_decimales">2.035413</longitud>
+                <latitud unidad="grados_decimales">42.52</latitud>
+                <altitud unidad="metros">1946</altitud>
+                <distanciaInicio unidad="kilometros">174</distanciaInicio>
+            </puertoMontaña>
+
+            <puertoMontaña categoria="1ª categoría">
+                <nombre>COL DE MONT-LOUIS</nombre>
+                <longitud unidad="grados_decimales">2.1226</longitud>
+                <latitud unidad="grados_decimales">42.50719</latitud>
+                <altitud unidad="metros">1569</altitud>
+                <distanciaInicio unidad="kilometros">157.8</distanciaInicio>
+            </puertoMontaña>
+
+            <sprint tipo="sprint intermedio">
+                <nombre>VILLAFRANCA DE CONFLENT</nombre>
+                <longitud unidad="grados_decimales">2.368</longitud>
+                <latitud unidad="grados_decimales">42.587</latitud>
+                <altitud unidad="metros">436</altitud>
+                <distanciaInicio unidad="kilometros">129</distanciaInicio>
+            </sprint>
+        </hitos>
+
+        <trazado>
+            <punto>
+                <nombre>SALIDA LANZADA POR DIRECCIÓN D 32 DIRECCIÓN NARBONE</nombre>
+                <longitud unidad="grados_decimales">3.105</longitud>
+                <latitud unidad="grados_decimales">43.116</latitud>
+                <altitud unidad="metros">25.894936</altitud>
+                <distanciaInicio unidad="kilometros">0</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">3.061838</longitud>
+                <latitud unidad="grados_decimales">43.126390</latitud>
+                <altitud unidad="metros">30.885608</altitud>
+                <distanciaInicio unidad="kilometros">1.2</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.953067</longitud>
+                <latitud unidad="grados_decimales">43.118916</latitud>
+                <altitud unidad="metros">36.930571</altitud>
+                <distanciaInicio unidad="kilometros">27</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.978550</longitud>
+                <latitud unidad="grados_decimales">43.028748</latitud>
+                <altitud unidad="metros">18.121466</altitud>
+                <distanciaInicio unidad="kilometros">39</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.996992</longitud>
+                <latitud unidad="grados_decimales">42.893965</latitud>
+                <altitud unidad="metros">1.186141</altitud>
+                <distanciaInicio unidad="kilometros">55</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.871318</longitud>
+                <latitud unidad="grados_decimales">42.768328</latitud>
+                <altitud unidad="metros">25.629902</altitud>
+                <distanciaInicio unidad="kilometros">75</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.871309</longitud>
+                <latitud unidad="grados_decimales">42.768296</latitud>
+                <altitud unidad="metros">25.629902</altitud>
+                <distanciaInicio unidad="kilometros">76</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.769311</longitud>
+                <latitud unidad="grados_decimales">42.695929</latitud>
+                <altitud unidad="metros">70.515654</altitud>
+                <distanciaInicio unidad="kilometros">89</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.621642</longitud>
+                <latitud unidad="grados_decimales">42.670744</latitud>
+                <altitud unidad="metros">150.140938</altitud>
+                <distanciaInicio unidad="kilometros">104</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.526500</longitud>
+                <latitud unidad="grados_decimales">42.647200</latitud>
+                <altitud unidad="metros">240.135262</altitud>
+                <distanciaInicio unidad="kilometros">113</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.431456</longitud>
+                <latitud unidad="grados_decimales">42.623772</latitud>
+                <altitud unidad="metros">330.785923</altitud>
+                <distanciaInicio unidad="kilometros">122</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.381200</longitud>
+                <latitud unidad="grados_decimales">42.595100</latitud>
+                <altitud unidad="metros">430.250000</altitud>
+                <distanciaInicio unidad="kilometros">128</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.368047</longitud>
+                <latitud unidad="grados_decimales">42.586464</latitud>
+                <altitud unidad="metros">456.328402</altitud>
+                <distanciaInicio unidad="kilometros">129</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.367763</longitud>
+                <latitud unidad="grados_decimales">42.586440</latitud>
+                <altitud unidad="metros">458.156995</altitud>
+                <distanciaInicio unidad="kilometros">130</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.177319</longitud>
+                <latitud unidad="grados_decimales">42.511485</latitud>
+                <altitud unidad="metros">1063.197097</altitud>
+                <distanciaInicio unidad="kilometros">149</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.160100</longitud>
+                <latitud unidad="grados_decimales">42.509200</latitud>
+                <altitud unidad="metros">1210.500000</altitud>
+                <distanciaInicio unidad="kilometros">152</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.144185</longitud>
+                <latitud unidad="grados_decimales">42.506690</latitud>
+                <altitud unidad="metros">1399.904940</altitud>
+                <distanciaInicio unidad="kilometros">154</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.123632</longitud>
+                <latitud unidad="grados_decimales">42.507330</latitud>
+                <altitud unidad="metros">1556.235093</altitud>
+                <distanciaInicio unidad="kilometros">158</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.031521</longitud>
+                <latitud unidad="grados_decimales">42.496937</latitud>
+                <altitud unidad="metros">1581.631332</altitud>
+                <distanciaInicio unidad="kilometros">168</distanciaInicio>
+            </punto>
+            <punto>
+                <longitud unidad="grados_decimales">2.035413</longitud>
+                <latitud unidad="grados_decimales">42.520389</latitud>
+                <altitud unidad="metros">1917.604802</altitud>
+                <distanciaInicio unidad="kilometros">174</distanciaInicio>
+            </punto>
+        </trazado>
+    </recorridoEtapa>
+    <clasificacionEtapa>
+        <puesto posicion="1">
+        <ciclista>Matthew Brennan</ciclista>
+        <equipo>Team Visma | Lease a Bike</equipo>
+        <tiempo>PT4H47M47S</tiempo>
+        <diferencia>PT0S</diferencia>
+        </puesto>
+        <puesto posicion="2">
+        <ciclista>Pau Miquel</ciclista>
+        <equipo>Bahrain - Victorious</equipo>
+        <tiempo>PT4H47M47S</tiempo>
+        <diferencia>PT0S</diferencia>
+        </puesto>
+        <puesto posicion="3">
+        <ciclista>Tadej Pogačar</ciclista>
+        <equipo>UAE Team Emirates - XRG</equipo>
+        <tiempo>PT4H47M47S</tiempo>
+        <diferencia>PT0S</diferencia>
+        </puesto>
+    </clasificacionEtapa>
+
+    <clasificacionGeneral>
+        <puesto posicion="1">
+        <ciclista>Tadej Pogačar</ciclista>
+        <equipo>UAE Team Emirates - XRG</equipo>
+        <tiempo>PT4H58M40S</tiempo>
+        <diferencia>PT0S</diferencia>
+        </puesto>
+        <puesto posicion="2">
+        <ciclista>Wout van Aert</ciclista>
+        <equipo>Team Visma | Lease a Bike</equipo>
+        <tiempo>PT4H58M49S</tiempo>
+        <diferencia>PT9S</diferencia>
+        </puesto>
+        <puesto posicion="3">
+        <ciclista>Matthew Brennan</ciclista>
+        <equipo>Team Visma | Lease a Bike</equipo>
+        <tiempo>PT4H58M50S</tiempo>
+        <diferencia>PT10S</diferencia>
+        </puesto>
+    </clasificacionGeneral>
+
+    <clasificacionEquipos>
+        <puesto posicion="1">
+        <equipo>UAE Team Emirates - XRG</equipo>
+        <tiempo>PT14H56M40S</tiempo>
+        <diferencia>PT0S</diferencia>
+        </puesto>
+        <puesto posicion="2">
+        <equipo>Team Visma | Lease a Bike</equipo>
+        <tiempo>PT14H56M43S</tiempo>
+        <diferencia>PT3S</diferencia>
+        </puesto>
+        <puesto posicion="3">
+        <equipo>Netcompany INEOS</equipo>
+        <tiempo>PT14H57M3S</tiempo>
+        <diferencia>PT23S</diferencia>
+        </puesto>
+    </clasificacionEquipos>
+</etapa>

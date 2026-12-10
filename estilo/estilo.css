@@ -1,0 +1,144 @@
+/* ***************************************/
+/*             LaVuelta2026              */
+/*          Estilos generales            */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Juan Carballal   */
+/*  Correo electrónico (uniovi): UO290306*/
+/*  Grupo de laboratorio:    L1          */
+/* ***************************************/
+
+
+
+/* Gama cromática
+   Color principal: #684B41
+   Contraste con blanco: 7.86:1 (AAA)
+   Contraste con negro: 2.67:1 (no AAA)
+
+   Color secundario: #F9F6F0
+   Contraste con blanco: 1.08:1 (no AAA)
+   Contraste con negro: 19.47:1 (AAA)
+
+   Contraste entre principal y secundario: 7.29:1 (AAA)
+
+   Blanco: #FFFFFF
+   Negro: #000000
+
+   Resaltado del buscador (<mark>): se usan los colores por defecto del navegador
+   (texto negro sobre fondo amarillo #FFFF00), contraste 19.56:1 (AAA). No se crean
+   reglas de autor para mark: el resaltado solo aparece sobre texto de main, migas y
+   pie, y el propio mark fija su color de texto y de fondo.
+*/
+/* Especificidad: 010 */
+:root {
+    --color-principal: #684B41;
+    --color-secundario: #F9F6F0;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+/* Especificidad: 001 */
+body {
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Especificidad: 001, 001 */
+header,
+footer {
+    color: var(--color-secundario);
+    background-color: var(--color-principal);
+}
+
+/* Especificidad: 001, 001 */
+h2,
+h3 {
+    color: var(--color-principal);  /* ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 002, 002 */
+header a,
+footer a {
+    color: var(--color-secundario);     /* ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration: none;
+}
+
+/* Especificidad: 013 */
+header nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 0.15em solid;
+}
+
+/* Especificidad: 002 */
+header > button {
+    color: var(--color-principal);
+    background-color: var(--color-secundario);
+    border: 0.1em solid var(--color-secundario);
+    font-size: 1.5em;
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    border: none;
+}
+
+/* Especificidad: 012 */
+input[type="search"]::placeholder {
+    color: var(--color-principal); /* ADVERTENCIA: color de fondo heredado de input[type="search"] --color-blanco */
+}
+
+/* Especificidad: 014 */
+div:has(search) + nav[aria-label="migas"] > ol {
+    font-size: 0.8em;
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Especificidad: 013 */
+nav[aria-label="migas"] > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 015 */
+nav[aria-label="migas"] > ol > li + li::before {
+    content: "» ";
+}
+
+/* Especificidad: 023 */
+nav[aria-label="migas"] > ol > li:last-child {
+    font-weight: bold;
+}
+
+/* Especificidad: 014, 014 */
+section:has(picture) > ul > li:first-child,
+section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/* Especificidad: 014, 014 */
+section:has(picture) > ul > li:first-child,
+section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Especificidad: 001 */
+table {
+    border-collapse: collapse;
+}
+
+/* Especificidad: 001, 001 */
+th,
+td {
+    border: 0.1em solid var(--color-principal);
+    padding: 0.3em 0.6em;
+}
+
+/* Especificidad: 001 */
+caption {
+    font-weight: bold;
+    padding-bottom: 0.5em;
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ayuda</title>
+
+    <meta name="author" content="Juan Carballal Fernández" />
+    <meta name="description" content="Documento ayuda.html del proyecto LaVuelta2026" />
+   
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <!--Scripts del menú y del buscador-->
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html" title="Página de inicio de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio de LaVuelta">Inicio</a>
+            <a href="ciclista.html" title="Información sobre los ciclistas">Ciclista</a>
+            <a href="equipo.html" title="Información sobre los equipos">Equipo</a>
+            <a href="etapa.html" title="Información sobre las etapas">Etapa</a>
+            <a href="meteorologia.html" title="Información meteorológica de las etapas">Meteorología</a>
+            <a href="clasificaciones.php" title="Clasificaciones de la competición">Clasificaciones</a>
+            <a href="juegos.html" title="Juegos relacionados con LaVuelta">Juegos</a>
+            <a href="ayuda.html" title="Ayuda sobre el sitio web" aria-current="page">Ayuda</a>
+        </nav>
+    </header>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" width="16" height="16" alt="icono lupa" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona de administración de LaVuelta2026"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li aria-current="page">Ayuda</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Ayuda</h2>
+        <section>
+            <h3>Inicio</h3>
+            <p>La página de inicio es el punto de entrada al sitio LaVuelta2026. Usa el menú superior para acceder a sus secciones: la opción de la página en la que te encuentras aparece destacada. Pulsando el título LaVuelta2026 vuelves siempre a esta página y, en el resto de páginas, las migas de navegación situadas bajo el buscador muestran dónde estás.</p>
+            <p>En tabletas y móviles el menú está oculto: pulsa el botón ☰ de la cabecera para desplegarlo y el botón x para cerrarlo.</p>
+            <p>Bajo el título de la página se muestra un carrusel con «Instantáneas de LaVuelta»: cinco fotografías de La Vuelta 2026 obtenidas con jQuery del servicio web de Flickr que cambian automáticamente cada 3 segundos. Debajo, la sección «Noticias» presenta las últimas noticias sobre La Vuelta y el equipo TUDOR PRO CYCLING TEAM, obtenidas de TheNewsApi con fetch(), con su titular, su entradilla y un enlace a la fuente, que se abre en una pestaña nueva.</p>
+            <p>Todas las páginas incluyen, bajo la cabecera, un buscador: escribe un texto y pulsa la lupa o la tecla Intro para resaltar en amarillo todas sus apariciones en la página, sin distinguir mayúsculas de minúsculas. Cada nueva búsqueda borra el resaltado de la anterior.</p>
+        </section>
+        <section>
+            <h3>Ciclista</h3>
+            <p>Consulta los datos personales de Arthur Kluckers junto a su fotografía adaptativa, los equipos en los que ha competido, una tabla con sus resultados de 2025 y contenido multimedia (vídeo y audio) relacionado con TUDOR PRO CYCLING TEAM.</p>
+        </section>
+        <section>
+            <h3>Equipo</h3>
+            <p>La página del equipo TUDOR PRO CYCLING TEAM muestra, generados con JavaScript, sus datos básicos (código UCI, país, director deportivo y categoría) y un enlace a su ficha en la web oficial de La Vuelta. Debajo presenta en una cuadrícula la alineación real del equipo, cargada con JavaScript (fetch) desde el fichero lavuelta.json y ordenada por dorsal: nombre y apellidos, dorsal, fecha de nacimiento y nacionalidad de cada corredor.</p>
+        </section>
+        <section>
+            <h3>Etapa</h3>
+            <p>Pulsa «Selecciona el archivo xml de la etapa» y elige el archivo etapaEsquema.xml de tu equipo: se lee con el API File de HTML5 y la página pasa a mostrar el título de la etapa 3 (Gruissan a Font Romeu, 24/08/2026), sus datos generales y referencias, las clasificaciones de la etapa, general y por equipos, las fotografías, el vídeo y el podcast, y el gráfico de altimetría. Una vez cargado el archivo, el selector desaparece.</p>
+            <p>Al final aparece un mapa dinámico de OpenStreetMap (Leaflet) con el recorrido de la etapa leído del archivo etapa.kml: un marcador señala la salida y una línea une todos los puntos del trazado. Puedes desplazar el mapa y acercarte o alejarte con los botones + y −.</p>
+        </section>
+        <section>
+            <h3>Meteorología</h3>
+            <p>Muestra, generada con JavaScript, la información de Gruissan, ciudad de salida de la etapa 3: país, gentilicio, población y coordenadas de su centro.</p>
+            <p>Debajo, la sección «El tiempo meteorológico hoy» presenta el tiempo actual en Gruissan, obtenido con jQuery del servicio web OpenWeatherMap en formato XML: un icono con el estado del cielo, la temperatura, la sensación térmica, la humedad, la presión atmosférica, la velocidad y la dirección del viento y las horas de salida y puesta del sol.</p>
+        </section>
+        <section>
+            <h3>Clasificaciones</h3>
+            <p>Esta sección consulta la base de datos LaVuelta2026 mediante PHP y muestra la clasificación de la última etapa cargada, la clasificación general individual acumulada y la clasificación general por equipos. Los datos se generan con sentencias preparadas y se presentan escapados para evitar contenido no seguro.</p>
+        </section>
+        <section>
+            <h3>Administración</h3>
+            <p>El enlace Admin abre una zona privada protegida por usuario y contraseña. Tras iniciar sesión puede crear o borrar la base de datos, reinicializar sus tablas, cargar los datos CSV, JSON y XML y obtener las clasificaciones mediante el scraper o el archivo de la etapa 21. Las operaciones muestran un mensaje y siguen el patrón Post/Redirect/Get para evitar repetir acciones al actualizar la página.</p>
+        </section>
+        <section>
+            <h3>Juegos</h3>
+            <p>Responde al formulario «¿Conoces la etapa?» con preguntas sobre la etapa 3 de La Vuelta 2026. Al pulsar «Enviar respuestas» se corrigen con JavaScript y aparece bajo el formulario un mensaje con tu nombre, los puntos obtenidos (un punto por acierto, hasta 8), la dureza que has asignado a la etapa y tu descripción. La dureza, la descripción y el nombre no puntúan.</p>
+        </section>
+        <section>
+            <h3>Ayuda</h3>
+            <p>Esta página explica el contenido disponible en cada sección del sitio.</p>
+        </section>
+    </main>
+    <footer>
+        <p>Juan Carballal Fernández</p>
+        <address>
+            <a href="mailto:UO290306@uniovi.es">UO290306@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+</html>

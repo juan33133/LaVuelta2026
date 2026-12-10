@@ -1,0 +1,59 @@
+<!ELEMENT etapa (nombre, numero, distancia, fechaEtapa, tiempoGanador, velocidadMedia, desnivel, ciudadesInicio, ciudadFin, tipoEtapa, referencias, galeriaFotografias, galeriaVideos, galeriaSonidos, lugarSalida, lugarMeta, recorridoEtapa, clasificacionEtapa, clasificacionGeneral, clasificacionEquipos)>
+<!ATTLIST etapa xmlns CDATA #FIXED "http://www.uniovi.es">
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidad CDATA #REQUIRED>
+<!ELEMENT fechaEtapa (#PCDATA)>
+<!ELEMENT tiempoGanador (#PCDATA)>
+<!ELEMENT velocidadMedia (#PCDATA)>
+<!ATTLIST velocidadMedia unidad CDATA #REQUIRED>
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidad CDATA #REQUIRED>
+<!ELEMENT ciudadesInicio (#PCDATA)>
+<!ELEMENT ciudadFin (#PCDATA)>
+<!ELEMENT tipoEtapa (#PCDATA)>
+
+<!ELEMENT referencias (referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+
+<!ELEMENT galeriaFotografias (foto+)>
+<!ELEMENT foto (#PCDATA)>
+
+<!ELEMENT galeriaVideos (video+)>
+<!ELEMENT video (#PCDATA)>
+<!ELEMENT galeriaSonidos (podcast+)>
+<!ELEMENT podcast (#PCDATA)>
+
+<!ELEMENT lugarSalida (nombre, coordenadas)>
+<!ELEMENT lugarMeta (nombre, coordenadas)>
+<!ELEMENT coordenadas (longitud, latitud, altitud)>
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidad CDATA #REQUIRED>
+<!ELEMENT latitud (#PCDATA)>
+<!ATTLIST latitud unidad CDATA #REQUIRED>
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidad CDATA #REQUIRED>
+
+<!ELEMENT recorridoEtapa (hitos, trazado)>
+<!ELEMENT hitos (puertoMontaña | sprint)*>
+<!ELEMENT puertoMontaña (nombre, longitud, latitud, altitud, distanciaInicio)>
+<!ATTLIST puertoMontaña categoria CDATA #REQUIRED>
+<!ELEMENT sprint (nombre, longitud, latitud, altitud, distanciaInicio)>
+<!ATTLIST sprint tipo CDATA #REQUIRED>
+<!ELEMENT distanciaInicio (#PCDATA)>
+<!ATTLIST distanciaInicio unidad CDATA #REQUIRED>
+
+<!ELEMENT trazado (punto+)>
+<!ELEMENT punto (nombre?, longitud, latitud, altitud, distanciaInicio)>
+
+<!ELEMENT clasificacionEtapa (puesto, puesto, puesto)>
+<!ELEMENT clasificacionGeneral (puesto, puesto, puesto)>
+<!ELEMENT clasificacionEquipos (puesto, puesto, puesto)>
+<!ELEMENT puesto (ciclista?, equipo, tiempo, diferencia)>
+<!ATTLIST puesto posicion (1 | 2 | 3) #REQUIRED>
+<!ELEMENT ciclista (#PCDATA)>
+<!ELEMENT equipo (#PCDATA)>
+<!ELEMENT tiempo (#PCDATA)>
+<!ELEMENT diferencia (#PCDATA)>
