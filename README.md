@@ -9,5 +9,7 @@ apuntar usuarioid /nº tanda / dispo / tiempo tarea 1 / t tarea 2 / comentarios 
 
 
 
-
-
+COMENTARIOS PARA CAMBIO:
+  - Etapa:
+    - Separar las imágenes
+    - adaptar el svg "rojo y con hitos"
