@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+/* La vista está en la raíz y el controlador en php/ */
 require_once 'php/controladorClasificaciones.php';
 $controlador = new ControladorClasificaciones();
 $contenidoMain = $controlador->obtenerContenidoMain();

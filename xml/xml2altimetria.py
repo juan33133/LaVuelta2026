@@ -3,7 +3,7 @@ altimetría de la etapa en formato SVG.
 
 El perfil se construye con una polilínea cerrada (efecto suelo) cuyos vértices son los
 puntos del trazado, con escalas horizontal (km) y vertical (m) y textos verticales con
-los hitos de la etapa.
+los hitos de la etapa, marcados con un punto (verde los puertos y azul los sprints).
 
 Uso: python xml2altimetria.py [archivoXML] [archivoSVG]
      por defecto lee etapaEsquema.xml y genera altimetria.svg
@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape
 
 
 class Svg:
-    """Genera un documento SVG con polilíneas, líneas y textos"""
+    """Genera un documento SVG con polilíneas, líneas, círculos y textos"""
 
     def __init__(self, ancho, alto):
         self.ancho = ancho
@@ -36,6 +36,11 @@ class Svg:
             f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
             f'stroke="{trazo}" stroke-width="{grosor}"{guiones}/>\n')
 
+    def addCircle(self, cx, cy, radio, relleno, trazo):
+        self.elementos.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{radio}" fill="{relleno}" '
+            f'stroke="{trazo}" stroke-width="1"/>\n')
+
     def addText(self, x, y, texto, tamaño=12, rotacion=0, anclaje="start"):
         transformacion = f' transform="rotate({rotacion} {x:.1f} {y:.1f})"' if rotacion else ""
         self.elementos.append(
@@ -46,9 +51,13 @@ class Svg:
     def escribir(self, nombreArchivo):
         with open(nombreArchivo, "w", encoding="utf-8") as archivo:
             archivo.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+            # Se dibuja en coordenadas de 1000 de ancho (viewBox) y se muestra a 640 px,
+            # el ancho con el que se presenta en etapa.html
+            anchoVisible = 640
+            altoVisible = round(self.alto * anchoVisible / self.ancho, 1)
             archivo.write(f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" '
-                          f'width="{self.ancho}" height="{self.alto}" '
-                          f'viewBox="0 0 {self.ancho} {self.alto}">\n')
+                          f'viewBox="0 0 {self.ancho} {self.alto}" '
+                          f'width="{anchoVisible}" height="{altoVisible:g}">\n')
             archivo.writelines(self.elementos)
             archivo.write("</svg>\n")
 
@@ -83,10 +92,11 @@ class Etapa:
                 for punto in puntos]
 
     def hitos(self):
-        """Devuelve la lista de (distancia, altitud, nombre) de los hitos"""
+        """Devuelve la lista de (distancia, altitud, nombre, esPuerto) de los hitos"""
         hitos = self.raiz.findall("./ns:recorridoEtapa/ns:hitos/*", self.NAMESPACES)
+        puertos = self.raiz.findall("./ns:recorridoEtapa/ns:hitos/ns:puertoMontaña", self.NAMESPACES)
         return [(self.numero("./ns:distanciaInicio", hito), self.numero("./ns:altitud", hito),
-                 self.texto("./ns:nombre", hito)) for hito in hitos]
+                 self.texto("./ns:nombre", hito), hito in puertos) for hito in hitos]
 
 
 class Altimetria:
@@ -127,12 +137,15 @@ class Altimetria:
         vertices = [(self.x(d), self.y(a)) for d, a in self.perfil]
         cerrada = [(self.x(0), self.y(0))] + vertices + \
                   [(self.x(self.distanciaMax), self.y(0)), (self.x(0), self.y(0))]
-        svg.addPolyline(cerrada, "#C9B8A6", "#684B41", 2)
+        svg.addPolyline(cerrada, "#F2B8B0", "#C0392B", 2)
 
     def dibujarHitos(self, svg):
-        for distancia, altitud, nombre in self.etapa.hitos():
-            svg.addLine(self.x(distancia), self.y(altitud), self.x(distancia),
-                        self.y(altitud) - 15, "#684B41", 1)
+        # Igual que en etapa.kml: puertos de montaña en verde y sprints en azul
+        for distancia, altitud, nombre, esPuerto in self.etapa.hitos():
+            color = "#1E8449" if esPuerto else "#1F4E9C"
+            svg.addLine(self.x(distancia), self.y(0), self.x(distancia),
+                        self.y(altitud) - 15, color, 1, discontinua=True)
+            svg.addCircle(self.x(distancia), self.y(altitud), 5, color, "white")
             svg.addText(self.x(distancia) + 4, self.y(altitud) - 18,
                         f"{nombre} ({altitud:.0f} m)", 11, rotacion=-90)
 

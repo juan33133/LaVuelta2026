@@ -78,11 +78,8 @@
         </section>
         <section>
             <h3>Clasificaciones</h3>
-            <p>Esta sección consulta la base de datos LaVuelta2026 mediante PHP y muestra la clasificación de la última etapa cargada, la clasificación general individual acumulada y la clasificación general por equipos. Los datos se generan con sentencias preparadas y se presentan escapados para evitar contenido no seguro.</p>
-        </section>
-        <section>
-            <h3>Administración</h3>
-            <p>El enlace Admin abre una zona privada protegida por usuario y contraseña. Tras iniciar sesión puede crear o borrar la base de datos, reinicializar sus tablas, cargar los datos CSV, JSON y XML y obtener las clasificaciones mediante el scraper o el archivo de la etapa 21. Las operaciones muestran un mensaje y siguen el patrón Post/Redirect/Get para evitar repetir acciones al actualizar la página.</p>
+            <p>Muestra las clasificaciones oficiales de la última etapa de La Vuelta 2026 con resultados cargados en la base de datos, con su recorrido y su fecha: la clasificación de la etapa, la clasificación general individual acumulada (sin los corredores que han abandonado) y la clasificación general por equipos, que suma los tres mejores tiempos de cada equipo en cada etapa.</p>
+            <p>La página se genera en el servidor con PHP siguiendo el patrón Modelo-Vista-Controlador: el modelo consulta la base de datos MySQL, el controlador da formato a los datos y la vista los presenta en columnas. Cada bloque termina con un enlace «Volver arriba». Si todavía no hay datos cargados, la página lo indica.</p>
         </section>
         <section>
             <h3>Juegos</h3>

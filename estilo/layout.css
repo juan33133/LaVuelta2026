@@ -131,6 +131,7 @@ section:has(video) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 1em; /* separa las fotos, el vídeo y el audio entre sí */
 }
 
 /* ---------- Equipo: alineación de corredores (Grid) ---------- */
@@ -172,6 +173,7 @@ form > fieldset > fieldset {
     border: none;
     margin: 0;
     padding: 0;
+    gap: 0.5em; /* separa los desplegables de salida y llegada */
 }
 
 /* Especificidad: 002 */
@@ -219,7 +221,7 @@ main > section > div {
     nav.abierto {
         display: flex;
         flex-direction: column;
-        gap: 1em;
+        row-gap: 1em; /* menú en columna: solo hace falta la separación entre filas */
     }
 
     /* Especificidad: 003 */
@@ -230,30 +232,20 @@ main > section > div {
 
 /* Móviles */
 @media (max-width: 768px) {
-    /* Especificidad: 001, 002 */
-    header,
-    div:has(search) {
-        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original column (media query de tabletas) */
-    }
-
     /* Especificidad: 002 */
     header > button {
-        display: block; /* ADVERTENCIA: redefinición de la propiedad con valor original block (media query de tabletas) */
         margin-bottom: 0.25em; /* ADVERTENCIA: redefinición de la propiedad con valor original 0.5em */
     }
 
     /* Especificidad: 002 */
     header > nav {
-        display: none; /* ADVERTENCIA: redefinición de la propiedad con valor original none (media query de tabletas) */
         flex-direction: column;
         align-items: center;
     }
 
     /* Especificidad: 011 */
     nav.abierto {
-        display: flex; /* ADVERTENCIA: redefinición de la propiedad con valor original flex (media query de tabletas) */
-        flex-direction: column; /* ADVERTENCIA: redefinición de la propiedad con valor original column (media query de tabletas) */
-        gap: 0.75em; /* ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+        row-gap: 0.75em; /* ADVERTENCIA: redefinición de la propiedad con valor original 1em */
     }
 
     /* Especificidad: 003 */

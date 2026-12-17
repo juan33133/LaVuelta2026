@@ -365,14 +365,16 @@ class GestorBaseDatos
         }
     }
     
-    /* Método que abre una única conexión, detecta cuál es la última etapa y devuelve todos los datos de las clasificaciones */
+    /* Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
+    /* Requiere control de excepciones y finally */
     public function obtenerDatosClasificaciones(): array
     {
         $conexion = null;
+        $resultado = null;
         try {
             $conexion = $this->conectarBaseDatos();
-            $res = $conexion->query($this->leerScriptSQL("consultarUltimaEtapa.sql"));
-            $ultima = (int) ($res->fetch_assoc()["ultima"] ?? 0);
+            $resultado = $conexion->query($this->leerScriptSQL("consultarUltimaEtapa.sql"));
+            $ultima = (int) ($resultado->fetch_assoc()["ultima"] ?? 0);
 
             if ($ultima === 0) {
                 return [
@@ -384,16 +386,21 @@ class GestorBaseDatos
                 ];
             }
 
+            /* La misma conexión se reutiliza en todas las consultas */
             return [
                 'etapaActual' => $ultima,
                 'infoEtapa'   => $this->obtenerInfoEtapa($conexion, $ultima),
                 'etapa'       => $this->obtenerClasificacionEtapaIndividual($conexion, $ultima),
                 'general'     => $this->obtenerClasificacionGeneral($conexion, $ultima),
-                'equipos'     => $this->obtenerClasificacionEquipos($conexion, $ultima),
+                'equipos'     => $this->obtenerClasificacionEquipos($conexion, $ultima)
             ];
         } catch (Exception $e) {
+            /* La captura el controlador y muestra el aviso en la vista */
             throw new Exception("Error al consultar las clasificaciones: " . $e->getMessage());
         } finally {
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
             $conexion?->close();
         }
     }
@@ -401,96 +408,111 @@ class GestorBaseDatos
     /* Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
-        $stmt = $conexion->prepare($this->leerScriptSQL("consultarInfoEtapa.sql"));
-        $stmt->bind_param("i", $etapa);
-        $stmt->execute();
-        $fila = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
+        $sentencia = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarInfoEtapa.sql"));
+            $sentencia->bind_param("i", $etapa);
+            $sentencia->execute();
+            $fila = $sentencia->get_result()->fetch_assoc();
 
-        if ($fila === null) {
-            return "";
+            if ($fila === null) {
+                return "";
+            }
+
+            $fecha = date("d/m/Y", strtotime($fila["fecha"]));
+            return "{$fila['salida']} > {$fila['llegada']} - $fecha";
+        } finally {
+            $sentencia?->close();
         }
-
-        $fecha = date("d/m/Y", strtotime($fila["fecha"]));
-        return "{$fila['salida']} > {$fila['llegada']} - $fecha";
     }
 
     /* Clasificación individual de una etapa concreta */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
-        $stmt = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapa.sql"));
-        $stmt->bind_param("i", $etapa);
-        $stmt->execute();
-        $filas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
-        return $filas;
+        $sentencia = null;
+        try {
+            /* El guion lo llama consultarClasificacionEtapaIndividual.sql, pero el fichero es este */
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapa.sql"));
+            $sentencia->bind_param("i", $etapa);
+            $sentencia->execute();
+            return $sentencia->get_result()->fetch_all(MYSQLI_ASSOC);
+        } finally {
+            $sentencia?->close();
+        }
     }
 
-    /* Clasificación general individual acumulada hasta una etapa concreta */
+    /* Clasificación general individual acumulada hasta $hastaEtapa */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
-        $stmt = $conexion->prepare($this->leerScriptSQL("consultarClasificacionGeneral.sql"));
-        $stmt->bind_param("ii", $hastaEtapa, $hastaEtapa);
-        $stmt->execute();
-        $filas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
+        $sentencia = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionGeneral.sql"));
+            /* Dos parámetros: etapas <= ? y abandonos <= ? */
+            $sentencia->bind_param("ii", $hastaEtapa, $hastaEtapa);
+            $sentencia->execute();
+            $filas = $sentencia->get_result()->fetch_all(MYSQLI_ASSOC);
 
-        $general = [];
-        foreach ($filas as $i => $fila) {
-            $general[] = [
-                'posicion'     => $i + 1,
-                'dorsal'       => $fila['dorsal'],
-                'ciclista'     => $fila['ciclista'],
-                'nacionalidad' => $fila['nacionalidad'],
-                'equipo'       => $fila['equipo'],
-                'tiempo'       => (string) $fila['tiempo_total'],
-            ];
+            /* El SQL no devuelve la posición: viene ordenado por tiempo, así que es el índice + 1 */
+            $general = [];
+            foreach ($filas as $i => $fila) {
+                $general[] = [
+                    'posicion'     => $i + 1,
+                    'dorsal'       => $fila['dorsal'],
+                    'ciclista'     => $fila['ciclista'],
+                    'nacionalidad' => $fila['nacionalidad'],
+                    'equipo'       => $fila['equipo'],
+                    'tiempo'       => (string) $fila['tiempo_total']
+                ];
+            }
+            return $general;
+        } finally {
+            $sentencia?->close();
         }
-        return $general;
     }
 
-    /* Clasificación general por equipos hasta una etapa concreta (tres mejores tiempos por etapa) */
+    /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
-        $stmt = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEquipos.sql"));
-        $stmt->bind_param("i", $hastaEtapa);
-        $stmt->execute();
-        $filas = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
+        $sentencia = null;
+        try {
+            $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEquipos.sql"));
+            $sentencia->bind_param("i", $hastaEtapa);
+            $sentencia->execute();
+            $filas = $sentencia->get_result()->fetch_all(MYSQLI_ASSOC);
+        } finally {
+            $sentencia?->close();
+        }
 
+        /* Agrupa los tiempos por etapa y equipo */
         $tiempos = [];
-        $info = [];
+        $infoEquipos = [];
         foreach ($filas as $fila) {
             $tiempos[$fila['etapa']][$fila['id_equipo']][] = (int) $fila['tiempo_segundos'];
-            $info[$fila['id_equipo']] = [
+            $infoEquipos[$fila['id_equipo']] = [
                 'codigo_uci' => $fila['codigo_uci'],
-                'equipo'     => $fila['equipo'],
+                'equipo'     => $fila['equipo']
             ];
         }
 
+        /* Suma los 3 mejores tiempos de cada equipo en cada etapa */
         $totales = [];
         foreach ($tiempos as $equiposEtapa) {
             foreach ($equiposEtapa as $idEquipo => $lista) {
                 sort($lista);
-                $totales[$idEquipo] = ($totales[$idEquipo] ?? 0)
-                    + array_sum(array_slice($lista, 0, 3));
+                $totales[$idEquipo] = ($totales[$idEquipo] ?? 0) + array_sum(array_slice($lista, 0, 3));
             }
         }
-
         asort($totales);
-        $posicion = 1;
+
+        /* sprintf y no gmdate: el total pasa de 24 h y gmdate volvería a 0 */
         $resultado = [];
+        $posicion = 1;
         foreach ($totales as $idEquipo => $segundos) {
             $resultado[] = [
                 'posicion'   => $posicion++,
-                'codigo_uci' => $info[$idEquipo]['codigo_uci'],
-                'equipo'     => $info[$idEquipo]['equipo'],
-                'tiempo'     => sprintf(
-                    "%d:%02d:%02d",
-                    intdiv($segundos, 3600),
-                    intdiv($segundos % 3600, 60),
-                    $segundos % 60
-                ),
+                'codigo_uci' => $infoEquipos[$idEquipo]['codigo_uci'],
+                'equipo'     => $infoEquipos[$idEquipo]['equipo'],
+                'tiempo'     => sprintf("%d:%02d:%02d", intdiv($segundos, 3600), intdiv($segundos % 3600, 60), $segundos % 60)
             ];
         }
         return $resultado;
