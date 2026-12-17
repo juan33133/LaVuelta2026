@@ -85,6 +85,14 @@ class Etapa:
     def nombre(self):
         return self.texto("./ns:nombre", self.raiz)
 
+    def desnivel(self):
+        """Devuelve el desnivel positivo de la etapa en metros"""
+        return self.numero("./ns:desnivel", self.raiz)
+
+    def distancia(self):
+        """Devuelve la longitud de la etapa en kilómetros"""
+        return self.numero("./ns:distancia", self.raiz)
+
     def perfil(self):
         """Devuelve la lista de pares (distancia en km, altitud en m) del trazado"""
         puntos = self.raiz.findall("./ns:recorridoEtapa/ns:trazado/ns:punto", self.NAMESPACES)
@@ -152,6 +160,8 @@ class Altimetria:
     def generarSvg(self):
         svg = Svg(self.ANCHO, self.ALTO)
         svg.addText(self.ANCHO / 2, 25, f"Altimetría: {self.etapa.nombre()}", 16, anclaje="middle")
+        svg.addText(self.ANCHO / 2, 47, f"Distancia: {self.etapa.distancia():g} km · "
+                    f"Desnivel positivo: {self.etapa.desnivel():.0f} m", 13, anclaje="middle")
         self.dibujarEscalas(svg)
         self.dibujarPerfil(svg)
         self.dibujarHitos(svg)
