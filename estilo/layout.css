@@ -67,6 +67,7 @@ body > div:has(search) + nav {
 main {
     grid-area: contenido;
     padding: 0 1em;
+    min-width: 0; /* sin esto, el contenido ancho (la clasificación) estira la columna del grid más allá de la pantalla */
 }
 
 /* Especificidad: 001 */
@@ -257,6 +258,11 @@ main > section > div {
     video,
     audio {
         max-width: 100%;
+    }
+
+    /* Especificidad: 002 */
+    section > pre {
+        overflow-x: auto; /* la clasificación (texto en columnas) se desplaza dentro de su caja y no ensancha la página */
     }
 
     /* Especificidad: 001 */
