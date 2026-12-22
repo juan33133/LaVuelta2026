@@ -46,10 +46,19 @@ class Buscador {
                     return marca;
                 }));
             });
+            /* Usabilidad (tanda 3): se lleva al usuario al primer resultado o se le avisa si no hay ninguno */
+            const primera = document.querySelector("mark");
+            if (primera !== null) {
+                primera.scrollIntoView({ block: "center" });
+            } else {
+                this.entrada.setCustomValidity("No se ha encontrado «" + texto + "» en esta página");
+                this.entrada.reportValidity();
+            }
         }
     }
 
     limpiar_busqueda() {
+        this.entrada.setCustomValidity("");
         document.querySelectorAll("mark").forEach(marca => {
             marca.replaceWith(document.createTextNode(marca.textContent));
         });
